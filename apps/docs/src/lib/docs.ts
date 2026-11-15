@@ -161,6 +161,13 @@ const pages: DocPage[] = [
     section: "Components",
   },
   {
+    slug: "roadmap",
+    href: "/docs/components/roadmap/",
+    title: "Roadmap",
+    description: "A roadmap of milestones joined by a path that draws itself as you scroll, with a marker travelling along it and stops that light up when reached.",
+    section: "Components",
+  },
+  {
     slug: "scene-canvas",
     href: "/docs/components/scene-canvas/",
     title: "Scene Canvas",

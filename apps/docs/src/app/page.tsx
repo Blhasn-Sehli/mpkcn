@@ -152,7 +152,7 @@ export default function Home() {
                 Terminal-style components you <span className="text-mpk-amber">copy</span>, paste and own.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-mpk-dim sm:text-lg sm:leading-8">
-                35 components for React and Tailwind 4: boot screens, terminal windows, a command palette, file explorers, tmux bars and quiet effects. Square corners, hairline
+                36 components for React and Tailwind 4: boot screens, terminal windows, a command palette, file explorers, tmux bars and quiet effects. Square corners, hairline
                 borders, amber and blue. Copied into your project with one command.
               </p>
 

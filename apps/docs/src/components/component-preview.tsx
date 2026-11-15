@@ -9,6 +9,7 @@ import { KbdDemo } from "./demos/kbd-demo";
 import { LetterRevealDemo } from "./demos/letter-reveal-demo";
 import { SectionDividerDemo } from "./demos/section-divider-demo";
 import { SectionRailDemo } from "./demos/section-rail-demo";
+import { RoadmapDemo } from "./demos/roadmap-demo";
 import { BootScreenDemo } from "./demos/boot-screen-demo";
 import { RevealDemo } from "./demos/reveal-demo";
 import { ThemeToggleDemo } from "./demos/theme-toggle-demo";
@@ -26,6 +27,7 @@ const DEMOS: Record<string, () => ReactNode> = {
   "letter-reveal": () => <LetterRevealDemo />,
   "section-divider": () => <SectionDividerDemo />,
   "section-rail": () => <SectionRailDemo />,
+  roadmap: () => <RoadmapDemo />,
 };
 
 type ComponentPreviewProps = {

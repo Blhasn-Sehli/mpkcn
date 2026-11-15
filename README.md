@@ -23,7 +23,7 @@
 
 ## Components
 
-35 components, all running live in the **[gallery](https://blhasn-sehli.github.io/mpkcn/components/)**:
+36 components, all running live in the **[gallery](https://blhasn-sehli.github.io/mpkcn/components/)**:
 
 | Group | Components |
 | --- | --- |
@@ -32,7 +32,7 @@
 | Navigation | site-header, prompt-footer, file-explorer, scroll-hint |
 | Cards & media | case-card, tech-stack, arch-diagram, media-lightbox, parallax-image |
 | Effects | cursor, grain, spotlight, scene-canvas, ascii-image, letter-reveal, reveal |
-| Text & layout | kbd, eyebrow, section-divider, section-rail, image-placeholder, feature-list, scroll-progress, back-to-top |
+| Text & layout | kbd, eyebrow, section-divider, section-rail, roadmap, image-placeholder, feature-list, scroll-progress, back-to-top |
 
 ## Quick start
 

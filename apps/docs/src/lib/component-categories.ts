@@ -41,6 +41,7 @@ export const componentCategories: Record<string, KnownCategory> = {
   "eyebrow": "Text & layout",
   "section-divider": "Text & layout",
   "section-rail": "Text & layout",
+  "roadmap": "Text & layout",
   "image-placeholder": "Text & layout",
   "feature-list": "Text & layout",
 };

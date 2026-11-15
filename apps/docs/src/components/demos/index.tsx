@@ -178,6 +178,15 @@ export const demos: Record<string, ComponentType<DemoProps>> = {
     }),
     { loading: DemoLoading },
   ),
+  roadmap: dynamic<DemoProps>(
+    () => import("./roadmap-demo").then(({ RoadmapDemo }) => {
+      function RoadmapGalleryDemo({ compact }: DemoProps) {
+        return <RoadmapDemo compact={compact} />;
+      }
+      return RoadmapGalleryDemo;
+    }),
+    { loading: DemoLoading },
+  ),
   "section-rail": dynamic<DemoProps>(
     () => import("./section-rail-demo").then(({ SectionRailDemo }) => {
       function SectionRailGalleryDemo({ compact }: DemoProps) {

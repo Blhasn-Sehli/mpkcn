@@ -317,6 +317,21 @@
     ]
   },
   {
+    "name": "roadmap",
+    "title": "Roadmap",
+    "description": "A roadmap of milestones joined by a path that draws itself as you scroll, with a marker travelling along it and stops that light up when reached.",
+    "dependencies": [],
+    "registryDependencies": [
+      "theme"
+    ],
+    "files": [
+      {
+        "path": "roadmap.tsx",
+        "target": "roadmap.tsx"
+      }
+    ]
+  },
+  {
     "name": "shortcuts-dialog",
     "title": "Shortcuts Dialog",
     "description": "A keyboard-shortcut cheat sheet in a terminal-style dialog that opens with \"?\".",
