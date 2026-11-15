@@ -44,6 +44,16 @@ That is the whole setup. In a Next.js app, the first command writes the componen
 
 **Requirements:** React 19, Next.js 15+ (16 recommended), Tailwind CSS 4, Node.js 22+ for the CLI.
 
+## Install with the shadcn CLI
+
+mpkcn is also a [shadcn registry](https://ui.shadcn.com/docs/registry). In a project set up with `npx shadcn@latest init`:
+
+```bash
+npx shadcn@latest add https://blhasn-sehli.github.io/mpkcn/r/shadcn/boot-screen.json
+```
+
+This writes the component to `components/ui`, adds the mpkcn tokens to your global CSS, loads the two fonts with `next/font` and installs the npm packages. Two steps stay manual: for `theme-toggle`, wrap `{children}` in `<MpkcnThemeProvider>` (from `@/components/theme-provider`) and add `suppressHydrationWarning` to `<html>`; without the provider, add `className="dark"` to `<html>` for the dark theme. Index: [`r/shadcn/registry.json`](https://blhasn-sehli.github.io/mpkcn/r/shadcn/registry.json). Details: [Installation](https://blhasn-sehli.github.io/mpkcn/docs/installation/#install-with-the-shadcn-cli).
+
 ## Use with AI
 
 Let your assistant add components for you. The CLI is also an MCP server:

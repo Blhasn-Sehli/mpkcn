@@ -92,6 +92,18 @@ The docs site serves, as static files at build time:
 
 Default registry URL for the CLI: `https://blhasn-sehli.github.io/mpkcn/r` (GitHub Pages; the site uses `basePath` from env `NEXT_PUBLIC_BASE_PATH`, empty locally). The CLI accepts `--registry <url>` to override (and a local folder path, for tests).
 
+### shadcn-compatible copy (`/r/shadcn/`)
+
+`scripts/build-shadcn-registry.mjs` (run in `prebuild` after `build-registry.mjs`) writes a second copy of the same items in the official shadcn format, so `npx shadcn@latest add <url>` works too. It lives in its own folder because the shadcn index wants a flat registry (`registry.json` next to `<name>.json`), and mpkcn's own `/r/<name>.json` files must keep their format for the mpkcn CLI and MCP server.
+
+- `/r/shadcn/registry.json`: schema `registry.json`, `name: "mpkcn"`, `homepage`, `items` with `files` but no `content`.
+- `/r/shadcn/<name>.json`: schema `registry-item.json`, files with `content`. Namespace URL template: `https://blhasn-sehli.github.io/mpkcn/r/shadcn/{name}.json`.
+- `theme` → `registry:theme` with no files: `cssVars.light` (`.light` block → `:root`), `cssVars.dark` (`:root, .dark` block → `.dark`), `cssVars.theme` (the `@theme inline` block) and `css` (`@keyframes mpk-blink`), all parsed from `mpkcn-theme.css`. Like shadcn's own themes, `:root` is light; dark comes from the `.dark` class (the provider sets it by default).
+- `font-space-grotesk`, `font-jetbrains-mono` → `registry:font` (shadcn only, dependencies of `theme`): the shadcn CLI loads them with `next/font` in a Next.js root layout, or with `@fontsource-variable/*` elsewhere, as `--font-space-grotesk` / `--font-jetbrains-mono`.
+- `theme-provider` → `registry:component`, target `@components/theme-provider.tsx`; its `docs` message tells the user to wrap `{children}` and add `suppressHydrationWarning` (the shadcn CLI does not edit the layout's JSX).
+- Every other item → `registry:ui`, files targeted at `@ui/<target>` (`lib/matrix-rain.ts` is `registry:lib` at `@ui/lib/matrix-rain.ts`) so the relative imports between files keep working.
+- `registryDependencies` are full URLs to the sibling items. `MPKCN_SHADCN_REGISTRY_URL` overrides the base URL for local tests.
+
 ## 4. CLI contract (`packages/cli`, `mpkcn@0.3.0`)
 
 - `mpkcn init`: writes the `theme` item, adds `@import "<relative>/mpkcn-theme.css";` right after `@import "tailwindcss"` in the global CSS (detected, or `--css <path>`; never duplicated), and in a Next.js project also writes `theme-provider`, installs `next-themes` and wires the root layout (below). It checks `package.json` for React 19, Tailwind 4 and next-themes, plus the provider and the fonts (warnings only).

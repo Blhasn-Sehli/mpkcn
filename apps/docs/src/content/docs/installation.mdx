@@ -113,6 +113,37 @@ Without Next.js (Vite, React Router, …) the CLI does not edit your app code. I
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Space+Grotesk:wght@400..700&display=swap");
 ```
 
+## Install with the shadcn CLI
+
+mpkcn is also a [shadcn registry](https://ui.shadcn.com/docs/registry). In a project set up with `npx shadcn@latest init`, add any component by its URL:
+
+```bash
+npx shadcn@latest add https://blhasn-sehli.github.io/mpkcn/r/shadcn/boot-screen.json
+```
+
+Or add the registry to `components.json` once and use short names:
+
+```json
+{
+  "registries": {
+    "@mpkcn": "https://blhasn-sehli.github.io/mpkcn/r/shadcn/{name}.json"
+  }
+}
+```
+
+```bash
+npx shadcn@latest add @mpkcn/boot-screen @mpkcn/theme-toggle
+```
+
+The shadcn CLI writes the component to your `ui` folder (`components/ui/boot-screen.tsx`), adds the mpkcn colors, font stacks and blink animation to your global CSS, loads Space Grotesk and JetBrains Mono with `next/font` in your root layout, and installs the npm packages. The index of every item is at [`/r/shadcn/registry.json`](https://blhasn-sehli.github.io/mpkcn/r/shadcn/registry.json).
+
+It does not edit the rest of your layout, so two things stay with you:
+
+- **Theme provider** (only for `theme-toggle`, which needs `next-themes`): the CLI writes `components/theme-provider.tsx`. Wrap `{children}` in `<MpkcnThemeProvider>` in your root layout and add `suppressHydrationWarning` to `<html>`, as in [What changes in your layout](#what-changes-in-your-layout).
+- **Dark by default**: like shadcn's own themes, the light palette goes in `:root` and the dark one in `.dark`. The provider starts in dark; without it, add `className="dark"` to `<html>` to get the dark terminal look.
+
+Import from the `ui` folder: `import { BootScreen } from "@/components/ui/boot-screen";`.
+
 ## Manual setup
 
 Use this if you prefer to do each step yourself.
