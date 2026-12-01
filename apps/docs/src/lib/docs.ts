@@ -175,6 +175,13 @@ const pages: DocPage[] = [
     section: "Components",
   },
   {
+    slug: "scroll-tour",
+    href: "/docs/components/scroll-tour/",
+    title: "Scroll Tour",
+    description: "A scroll-driven tour of one screenshot: the section pins, the image blurs, and a sharp rectangle moves from part to part with corner brackets, a tag, a leader line and a caption.",
+    section: "Components",
+  },
+  {
     slug: "scroll-progress",
     href: "/docs/components/scroll-progress/",
     title: "Scroll Progress",

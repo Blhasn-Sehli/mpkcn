@@ -1,0 +1,133 @@
+import { ScrollTourDemo } from "@/components/demos/scroll-tour-demo";
+
+<ComponentPreview name="scroll-tour" flush>
+  <ScrollTourDemo />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs name="scroll-tour" />
+
+## Usage
+
+Take one screenshot of your product. Give its size in pixels, then list the parts to show. Each `spot` is a rectangle measured on the image itself:
+
+```tsx
+import { ScrollTour } from "@/components/mpkcn/scroll-tour";
+
+const steps = [
+  {
+    tag: "STATS",
+    label: "Key numbers",
+    title: "Your key numbers",
+    description: "Visitors, sign-ups and revenue, updated every minute.",
+    spot: { x: 240, y: 120, width: 830, height: 190 },
+  },
+  {
+    tag: "FILTER",
+    label: "Filters",
+    title: "Filter anything",
+    description: "Pick a date range, a country or a plan in one click.",
+    spot: { x: 240, y: 312, width: 275, height: 160 },
+  },
+];
+
+export function Tour() {
+  return (
+    <ScrollTour
+      src="/dashboard.png"
+      alt="The dashboard: key numbers on top, filters below."
+      width={1400}
+      height={1027}
+      steps={steps}
+    />
+  );
+}
+```
+
+The section is taller than the screen and its content is sticky, so the page seems to stop while you scroll through it. The image blurs and dims, and a sharp rectangle moves from one spot to the next. Each stop gets four corner brackets, a numbered tag, a line that draws itself and a caption.
+
+Nothing is rendered twice in React: the blur is a second copy of the same image inside an SVG, with a mask that cuts the sharp hole. Because every number is in image pixels, the tour scales with the image at any size.
+
+### Finding the numbers
+
+Open the screenshot in any image editor and read the selection box: its left and top are `x` and `y`, its size is `width` and `height`. In the browser, DevTools shows the same four numbers for any element when the page is as wide as your screenshot.
+
+## Examples
+
+### Where the caption goes
+
+The card sits where there is room: right of the spot, then left, then under or over it. Set `side` on a step to choose:
+
+```tsx
+{ title: "Sidebar", spot: { x: 0, y: 60, width: 220, height: 900 }, side: "right" }
+```
+
+When the image is narrower than 576px the card and the line are hidden, and the caption shows under the image.
+
+### Slower, softer
+
+`length` is the scroll distance per step, in viewport heights. `blur` is in image pixels and `dim` goes from 0 to 1:
+
+```tsx
+<ScrollTour {...tour} length={1.6} blur={4} dim={0.3} />
+```
+
+### Just the spotlight
+
+Hide the caption and the tabs, and show your own text from `onStepChange`:
+
+```tsx
+<ScrollTour {...tour} captions={false} tabs={false} onStepChange={(i) => setStep(i)} />
+```
+
+`i` is the index of the step in focus, or `-1` before the first one and after the last.
+
+### Inside a scroll container
+
+Pass the container as `root`. The tour pins to it instead of the window. This is how the preview above works.
+
+```tsx
+"use client";
+
+import { useRef } from "react";
+import { ScrollTour } from "@/components/mpkcn/scroll-tour";
+
+export function Panel() {
+  const box = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={box} className="h-[640px] overflow-y-auto">
+      <ScrollTour {...tour} root={box} />
+    </div>
+  );
+}
+```
+
+## Props
+
+<PropsTable
+  rows={[
+    { prop: "src", type: "string", default: "—", description: "Image URL: a screenshot of your product." },
+    { prop: "alt", type: "string", default: "—", description: "Alt text describing the whole image." },
+    { prop: "width", type: "number", default: "—", description: "Width of the image in px. Every spot is measured against it." },
+    { prop: "height", type: "number", default: "—", description: "Height of the image in px." },
+    { prop: "steps", type: "ScrollTourStep[]", default: "—", description: "Stops in order: { title, description?, label?, tag?, spot: { x, y, width, height }, side? }." },
+    { prop: "length", type: "number", default: "1.1", description: "Scroll distance per step, in viewport heights." },
+    { prop: "blur", type: "number", default: "width / 200", description: "Blur outside the spot, in image px." },
+    { prop: "dim", type: "number", default: "0.45", description: "How much the blurred part is dimmed, 0 to 1." },
+    { prop: "captions", type: "boolean", default: "true", description: "Show the title and description of the current step." },
+    { prop: "tabs", type: "boolean", default: "true", description: "Show the progress tabs under the image. A tab jumps to its step." },
+    { prop: "root", type: "RefObject<HTMLElement | null>", default: "—", description: "Scroll container that holds the tour. Omit to track the window." },
+    { prop: "onStepChange", type: "(index: number) => void", default: "—", description: "Called with the step in focus (-1 before the first and after the last)." },
+    { prop: "ignoreReducedMotion", type: "boolean", default: "false", description: "Pin and animate even under reduced motion. Only use it behind an explicit action." },
+    { prop: "ariaLabel", type: "string", default: '"Product tour"', description: "Accessible name of the section." },
+    { prop: "className", type: "string", default: "—", description: "Extra classes for the section." },
+  ]}
+/>
+
+## Accessibility
+
+- Describe the whole screenshot in `alt`. Screen readers also get every step as an ordered list, in order, without having to scroll through the tour. The blur, brackets, tag, line and visible caption are decorative and hidden from them.
+- The tabs are real buttons in a list. The current one has `aria-current="step"`, each has a visible focus ring, and pressing one scrolls to its step.
+- Under `prefers-reduced-motion: reduce` nothing pins, blurs or moves: the image is shown as it is, followed by the steps as a plain list.
+- The scroll work runs in one animation frame loop that stops as soon as it has caught up with the scroll position.

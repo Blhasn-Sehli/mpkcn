@@ -14,6 +14,7 @@ export const componentCategories: Record<string, KnownCategory> = {
   "scroll-hint": "Navigation",
   "media-lightbox": "Media",
   "parallax-image": "Media",
+  "scroll-tour": "Media",
   "case-card": "Cards",
   "tech-stack": "Cards",
   "arch-diagram": "Cards",

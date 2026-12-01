@@ -332,6 +332,21 @@
     ]
   },
   {
+    "name": "scroll-tour",
+    "title": "Scroll Tour",
+    "description": "A scroll-driven tour of one screenshot: the section pins, the image blurs, and a sharp rectangle moves from part to part with corner brackets, a tag, a leader line and a caption.",
+    "dependencies": [],
+    "registryDependencies": [
+      "theme"
+    ],
+    "files": [
+      {
+        "path": "scroll-tour.tsx",
+        "target": "scroll-tour.tsx"
+      }
+    ]
+  },
+  {
     "name": "shortcuts-dialog",
     "title": "Shortcuts Dialog",
     "description": "A keyboard-shortcut cheat sheet in a terminal-style dialog that opens with \"?\".",

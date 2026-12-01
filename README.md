@@ -23,14 +23,14 @@
 
 ## Components
 
-36 components, all running live in the **[gallery](https://blhasn-sehli.github.io/mpkcn/components/)**:
+37 components, all running live in the **[gallery](https://blhasn-sehli.github.io/mpkcn/components/)**:
 
 | Group | Components |
 | --- | --- |
 | Intro & theme | boot-screen, theme-toggle |
 | Terminal | terminal-window, terminal-shell, command-palette, shortcuts-dialog, tmux-bar, terminal-form, konami, fetch-card, env-card |
 | Navigation | site-header, prompt-footer, file-explorer, scroll-hint |
-| Cards & media | case-card, tech-stack, arch-diagram, media-lightbox, parallax-image |
+| Cards & media | case-card, tech-stack, arch-diagram, media-lightbox, parallax-image, scroll-tour |
 | Effects | cursor, grain, spotlight, scene-canvas, ascii-image, letter-reveal, reveal |
 | Text & layout | kbd, eyebrow, section-divider, section-rail, roadmap, image-placeholder, feature-list, scroll-progress, back-to-top |
 

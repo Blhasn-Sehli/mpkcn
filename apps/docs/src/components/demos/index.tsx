@@ -331,6 +331,15 @@ export const demos: Record<string, ComponentType<DemoProps>> = {
     }),
     { loading: DemoLoading },
   ),
+  "scroll-tour": dynamic<DemoProps>(
+    () => import("./scroll-tour-demo").then(({ ScrollTourDemo }) => {
+      function ScrollTourGalleryDemo({ compact }: DemoProps) {
+        return <ScrollTourDemo compact={compact} />;
+      }
+      return ScrollTourGalleryDemo;
+    }),
+    { loading: DemoLoading },
+  ),
   "site-header": dynamic<DemoProps>(
     () => import("./site-header-demo").then(({ SiteHeaderDemo }) => {
       function SiteHeaderGalleryDemo({ compact }: DemoProps) {
